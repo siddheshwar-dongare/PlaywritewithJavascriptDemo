@@ -1,0 +1,31 @@
+{
+  "name": "PlaywrightAutomationSID",
+  "version": "1.0.0",
+  "description": "PlaywrightAutomationSID is an enterprise-grade Playwright automation framework designed for scalable test engineering.",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:headless": "npx playwright test --reporter=html",
+    "test:allure": "npx playwright test --reporter=list --reporter=html --reporter=allure-playwright",
+    "allure:generate": "npx allure generate allure-results --clean -o reports/allure",
+    "allure:open": "npx allure open reports/allure",
+    "smoke": "npx playwright test --grep @smoke",
+    "regression": "npx playwright test --grep @regression",
+    "chromium": "npx playwright test --project=chromium",
+    "firefox": "npx playwright test --project=firefox",
+    "webkit": "npx playwright test --project=webkit",
+    "install-browsers": "npx playwright install --with-deps",
+    "clean": "rimraf reports test-results screenshots videos traces logs allure-results",
+    "report": "npx playwright show-report"
+  },
+  "author": "PlaywrightAutomationSID Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.36.0",
+    "allure-commandline": "^2.14.0",
+    "allure-playwright": "^2.0.0",
+    "rimraf": "^5.0.0",
+    "dotenv": "^16.0.0"
+  }
+}
